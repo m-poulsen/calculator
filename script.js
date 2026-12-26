@@ -38,3 +38,12 @@ function buttonGrid(size) {
 } 
 buttonGrid(4)
 
+const buttons = document.querySelectorAll(".box")
+for (let i=0; i<11; i++) {
+    if (i === 3 || i === 7) {continue}
+    let num = i+1;
+    if (i>3 && i<9) {num = i}
+    if (i>8) {num = i-1}
+    buttons[i].id = `${num}` 
+    buttons[i].textContent = `${num}`
+}
