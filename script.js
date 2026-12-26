@@ -24,7 +24,7 @@ function operate(num1, num2, ope) {
     }   
 const frame = document.querySelector("#frame");
 function buttonGrid(size) {
-    for (let i=0; i<size; i++) {
+    for (let i=0; i<size+1; i++) {
         const row = document.createElement("div");
         row.classList.add("row");
         frame.appendChild(row);
