@@ -39,11 +39,11 @@ function buttonGrid(size) {
 buttonGrid(4)
 
 const buttons = document.querySelectorAll(".box")
-for (let i=0; i<11; i++) {
-    if (i === 3 || i === 7) {continue}
-    let num = i+1;
-    if (i>3 && i<9) {num = i}
-    if (i>8) {num = i-1}
-    buttons[i].id = `${num}` 
-    buttons[i].textContent = `${num}`
+const ids = [7,8,9, "div", 4,5,6, "mult", 1,2,3, "min", 0, ".", "add", "="]
+const lable = [7,8,9, "/", 4,5,6, "*", 1,2,3, "-", 0, ".", "+", "="]
+for (let i=0; i<16; i++) {
+    buttons[i].id = `${ids[i]}` 
+    buttons[i].textContent = `${lable[i]}`
 }
+
+
