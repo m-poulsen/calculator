@@ -30,7 +30,7 @@ function buttonGrid(size) {
         frame.appendChild(row);
 
         for (let j=0; j<size; j++) {
-            const box = document.createElement("div");
+            const box = document.createElement("button");
             box.classList.add("box")
             row.appendChild(box)
         }
