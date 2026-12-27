@@ -24,7 +24,7 @@ function operate(num1, num2, ope) {
     }   
 
 const display = document.querySelector("#display")
-display.textContent = "1234567890"
+display.textContent = "0"
 
 const frame = document.querySelector("#frame");
 function buttonGrid(size) {
@@ -65,7 +65,31 @@ for (let i=0; i<20; i++) {
 for (let i=0; i<=9; i++) {
     let id = document.querySelector(`#n${i}`)
     id.classList.add("number")
-    console.log(id)
 }
 
+function arrayToString (arr) {
+    let string = ""
+    for (let val of arr) {
+        let toString = val.toString()
+        string = string + toString
+    }
+    return string
+}
+console.log(arrayToString([1,2,3]))
 
+let num1 = [];
+let num2 = [];
+frame.addEventListener("click", (e) => {
+    let target = e.target;
+    let numberCheck = target.classList
+                            .value
+                            .split(" ")
+                            .some(item => item == "number")
+
+    if (numberCheck &&
+        num1.length < 10
+    ) {num1.push(Number(target.textContent))}
+    display.textContent = arrayToString(num1)
+})
+
+//some(item => item == "number")
