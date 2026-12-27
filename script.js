@@ -100,10 +100,11 @@ frame.addEventListener("click", (e) => {
 
     function storeNDisplay(val, array) {
         array.push(val)
+        console.log(array)
         let string = array.toString().replaceAll(",", "")
+        console.log(string)
         display.textContent = string;
     }
-
 
     function del(array) {
         array.pop();
@@ -150,8 +151,7 @@ frame.addEventListener("click", (e) => {
         }
         if (target.id == "ndelete" &&
             array1.length > 0
-        ) {
-            del(array1)
+        ) {del(array1)
         }
 
         if (target.id == "nclear") {
@@ -173,7 +173,12 @@ frame.addEventListener("click", (e) => {
             target.id == "nmult" ||
             target.id == "nsub" ||
             target.id == "nadd") &&
-            array2.some(item => item > 0)) {
+            array2.length > 0) {
+                if (operator == "ndiv" &&
+                    array2[0] == 0
+                ) { clear();
+                    display.textContent = "ERROR";
+                 } else {
                 let num1 = arrayToNumber(array1)
                 let num2 = arrayToNumber(array2)
                 result = operate(num1, num2, operator)
@@ -184,7 +189,13 @@ frame.addEventListener("click", (e) => {
                 array2 = []
                 operator = target.id
             }
+        }
         if (target.id == "n=") {
+            if (operator == "ndiv" &&
+                    array2[0] == 0
+                ) { clear();
+                    display.textContent = "ERROR";
+                 } else {
             let num1 = arrayToNumber(array1)
             let num2 = arrayToNumber(array2)
             let result = operate(num1, num2, operator)
@@ -193,6 +204,7 @@ frame.addEventListener("click", (e) => {
             array1 = [];
             array2 = [];
             phase = 1;
+            }
         }
 
         if (target.id == "ndelete" &&
