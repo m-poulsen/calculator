@@ -180,6 +180,7 @@ frame.addEventListener("click", (e) => {
                 result = adjustDigits(result)
                 display.textContent = result;
                 array1 = [];
+                array1.push(result);
                 array2 = []
                 operator = target.id
             }
