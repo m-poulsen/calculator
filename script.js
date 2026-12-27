@@ -79,6 +79,17 @@ let array2 = [];
 let result = 0;
 let operator = ""
 
+
+function adjustDigits (num) {
+    let twoDigits = Math.round(num*100)/100
+    let toString = twoDigits.toString()
+    if (Math.round(num).toString().length > 6) {
+        let maxSeven = Math.round(num).toString().slice(0, 6)
+        maxSeven = maxSeven + ` E${Math.round(num).toString().length - 6}`
+        return maxSeven
+    } else {return toString}
+}
+
 frame.addEventListener("click", (e) => {
     let target = e.target;
     let numberCheck = target.classList
@@ -106,6 +117,18 @@ frame.addEventListener("click", (e) => {
         array2 = [];
         display.textContent = "0"
     }
+
+    function adjustDigits (num) {
+        let twoDigits = Math.round(num*100)/100
+        let toString = twoDigits.toString()
+        if (toString.length > 10) {
+            let maxSeven = toString.slice(0, -7)
+            maxSeven = maxSeven + ` E${toString.length - (toString.length - 7)}`
+            toString = maxSeven
+        }
+        return toString
+    } 
+
 
     if (phase === 1) {
         if (numberCheck &&
@@ -154,17 +177,17 @@ frame.addEventListener("click", (e) => {
                 let num1 = arrayToNumber(array1)
                 let num2 = arrayToNumber(array2)
                 result = operate(num1, num2, operator)
+                result = adjustDigits(result)
                 display.textContent = result;
                 array1 = [];
-                array1.push(result)
                 array2 = []
-                console.log(array1)
                 operator = target.id
             }
         if (target.id == "n=") {
             let num1 = arrayToNumber(array1)
             let num2 = arrayToNumber(array2)
             let result = operate(num1, num2, operator)
+            result = adjustDigits(result)
             display.textContent = result;
             array1 = [];
             array2 = [];
@@ -180,5 +203,4 @@ frame.addEventListener("click", (e) => {
             clear()
         }
     }
-
 })
