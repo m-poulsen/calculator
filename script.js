@@ -5,13 +5,13 @@ function mult(num1, num2) {return num1 * num2}
 
 function operate(num1, num2, ope) {
         switch(ope) {
-            case "add":
+            case "nadd":
                 return add(num1, num2);
-            case "sub":
+            case "nsub":
                 return sub(num1, num2);
-            case "div":
+            case "ndiv":
                 return div(num1, num2);
-            case "mult":
+            case "nmult":
                 return mult(num1, num2);
             default:
                 console.log("The operator is not defined")
@@ -68,50 +68,117 @@ function arrayToString (arr) {
     return string
 }
 
+function arrayToNumber (arr) {
+    let num = Number(arrayToString(arr))
+    return num
+}
+
+let phase = 1
 let array1 = [];
 let array2 = [];
-let num1 = 0;
-let num2 = 0;
+let result = 0;
 let operator = ""
-let obj = {array1, array2, num1, num2, operator}
 
 frame.addEventListener("click", (e) => {
     let target = e.target;
     let numberCheck = target.classList
                             .value
                             .split(" ")
-                            .some(item => item == "number")
+                            .some(item => item == "number");
 
-    if (operator !== "") {array1 = array2;
-                          num1 = num2;
-                          console.log(array1)
-                          console.log(array2)
+
+    function storeNDisplay(val, array) {
+        array.push(val)
+        let string = array.toString().replaceAll(",", "")
+        display.textContent = string;
     }
 
-    if (numberCheck &&
-        array1.length < 10
-    ) { array1.push(Number(target.textContent))
-    } else if (
-        target.textContent === "." &&
-        array1.length < 10 &&
-        array1.every(item => !(item == "."))
-    ) { array1.push(target.textContent)
-    }
-    
-    display.textContent = arrayToString(array1)
-    num1 = Number(arrayToString(array1))
 
-    if (target.id == "ndiv" ||
-        target.id == "nmult" ||
-        target.id == "nsub" ||
-        target.id == "nadd"
-    ) {operator = target.id.replace("n","")
+    function del(array) {
+        array.pop();
+        let string = array.toString().replaceAll(",", "");
+        display.textContent = string;
     }
+
+    function clear() {
+        phase = 1
+        array1 = [];
+        array2 = [];
+        display.textContent = "0"
+    }
+
+    if (phase === 1) {
+        if (numberCheck &&
+            array1.length < 10
+        ) {storeNDisplay(target.textContent, array1)}
+
+        if (target.textContent === "." &&
+            array1.every(item => item !== ".") &&
+            array1.length !== 0
+        ) {storeNDisplay(target.textContent, array1)}
+
+        if ((target.id == "ndiv" ||
+            target.id == "nmult" ||
+            target.id == "nsub" ||
+            target.id == "nadd") &&
+            array1.some(item => item > 0))
+         { operator = target.id;
+            phase = 2
+        }
+        if (target.id == "ndelete" &&
+            array1.length > 0
+        ) {
+            del(array1)
+        }
+
+        if (target.id == "nclear") {
+            clear()
+        }
+    }
+
+    if (phase === 2) {
+        if (numberCheck &&
+            array2.length < 10
+        ) {storeNDisplay(target.textContent, array2)}
+
+        if (target.textContent === "." &&
+            array2.every(item => item !== ".") &&
+            array2.length !== 0
+        ) {storeNDisplay(target.textContent, array2)}
+
+        if ((target.id == "ndiv" ||
+            target.id == "nmult" ||
+            target.id == "nsub" ||
+            target.id == "nadd") &&
+            array2.some(item => item > 0)) {
+                let num1 = arrayToNumber(array1)
+                let num2 = arrayToNumber(array2)
+                result = operate(num1, num2, operator)
+                display.textContent = result;
+                array1 = [];
+                array1.push(result)
+                array2 = []
+                console.log(array1)
+                operator = target.id
+            }
+        if (target.id == "n=") {
+            let num1 = arrayToNumber(array1)
+            let num2 = arrayToNumber(array2)
+            let result = operate(num1, num2, operator)
+            display.textContent = result;
+            array1 = [];
+            array2 = [];
+            phase = 1;
+        }
+
+        if (target.id == "ndelete" &&
+            array2.length > 0) {
+            del(array2)
+        }
+
+        if (target.id == "nclear") {
+            clear()
+        }
+    }
+
 })
-
-
-//Listener for the operator
-frame.addEventListener("click", (e) => {
-
-})
-//some(item => item == "number")
