@@ -75,10 +75,12 @@ function arrayToString (arr) {
     }
     return string
 }
-console.log(arrayToString([1,2,3]))
 
-let num1 = [];
-let num2 = [];
+let array1 = [];
+let array2 = [];
+let num1 = 0;
+let num2 = 0;
+
 frame.addEventListener("click", (e) => {
     let target = e.target;
     let numberCheck = target.classList
@@ -87,9 +89,17 @@ frame.addEventListener("click", (e) => {
                             .some(item => item == "number")
 
     if (numberCheck &&
-        num1.length < 10
-    ) {num1.push(Number(target.textContent))}
-    display.textContent = arrayToString(num1)
+        array1.length < 10
+    ) { array1.push(Number(target.textContent))
+    } else if (
+        target.textContent === "." &&
+        array1.length < 10 &&
+        array1.every(item => !(item == "."))
+    ) { array1.push(target.textContent)
+    }
+    
+    display.textContent = arrayToString(array1)
+    num1 = Number(arrayToString(array1))
 })
 
 //some(item => item == "number")
