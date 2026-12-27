@@ -56,11 +56,16 @@ const lable = ids.map((item) => {
               if (item === "add") {item = "+"}
               return item
 })
-console.log(lable)
 
 for (let i=0; i<20; i++) {
-    buttons[i].id = `${ids[i]}` 
+    buttons[i].id = `n${ids[i]}` 
     buttons[i].textContent = `${lable[i]}`
+}
+
+for (let i=0; i<=9; i++) {
+    let id = document.querySelector(`#n${i}`)
+    id.classList.add("number")
+    console.log(id)
 }
 
 
