@@ -3,10 +3,6 @@ function sub(num1, num2) {return num1 - num2}
 function div(num1, num2) {return num1 / num2}
 function mult(num1, num2) {return num1 * num2}
 
-let first = 2;
-let second = 3;
-let operator = "add";
-
 function operate(num1, num2, ope) {
         switch(ope) {
             case "add":
@@ -68,11 +64,7 @@ for (let i=0; i<=9; i++) {
 }
 
 function arrayToString (arr) {
-    let string = ""
-    for (let val of arr) {
-        let toString = val.toString()
-        string = string + toString
-    }
+    let string = arr.toString().replaceAll(",", "")
     return string
 }
 
@@ -80,6 +72,8 @@ let array1 = [];
 let array2 = [];
 let num1 = 0;
 let num2 = 0;
+let operator = ""
+let obj = {array1, array2, num1, num2, operator}
 
 frame.addEventListener("click", (e) => {
     let target = e.target;
@@ -87,6 +81,12 @@ frame.addEventListener("click", (e) => {
                             .value
                             .split(" ")
                             .some(item => item == "number")
+
+    if (operator !== "") {array1 = array2;
+                          num1 = num2;
+                          console.log(array1)
+                          console.log(array2)
+    }
 
     if (numberCheck &&
         array1.length < 10
@@ -100,6 +100,18 @@ frame.addEventListener("click", (e) => {
     
     display.textContent = arrayToString(array1)
     num1 = Number(arrayToString(array1))
+
+    if (target.id == "ndiv" ||
+        target.id == "nmult" ||
+        target.id == "nsub" ||
+        target.id == "nadd"
+    ) {operator = target.id.replace("n","")
+    }
 })
 
+
+//Listener for the operator
+frame.addEventListener("click", (e) => {
+
+})
 //some(item => item == "number")
