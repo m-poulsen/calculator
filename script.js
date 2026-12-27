@@ -39,9 +39,22 @@ function buttonGrid(size) {
 buttonGrid(4)
 
 const buttons = document.querySelectorAll(".box")
-const ids = [7,8,9, "div", 4,5,6, "mult", 1,2,3, "min", 0, ".", "add", "="]
-const lable = [7,8,9, "/", 4,5,6, "*", 1,2,3, "-", 0, ".", "+", "="]
-for (let i=0; i<16; i++) {
+const ids = [ "clear", "", "", "delete", 
+             7,8,9, "div", 
+             4,5,6, "mult", 
+             1,2,3, "sub", 
+             0, ".", "add", "="]
+
+const lable = ids.map((item) => {
+              if (item === "div") {item = "/"}
+              if (item === "mult") {item = "*"}
+              if (item === "sub") {item = "-"}
+              if (item === "add") {item = "+"}
+              return item
+})
+console.log(lable)
+
+for (let i=0; i<20; i++) {
     buttons[i].id = `${ids[i]}` 
     buttons[i].textContent = `${lable[i]}`
 }
