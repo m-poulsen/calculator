@@ -22,6 +22,10 @@ function operate(num1, num2, ope) {
                 break;
         }
     }   
+
+const display = document.querySelector("#display")
+display.textContent = "1234567890"
+
 const frame = document.querySelector("#frame");
 function buttonGrid(size) {
     for (let i=0; i<size+1; i++) {
@@ -47,7 +51,7 @@ const ids = [ "clear", "", "", "delete",
 
 const lable = ids.map((item) => {
               if (item === "div") {item = "/"}
-              if (item === "mult") {item = "*"}
+              if (item === "mult") {item = "x"}
               if (item === "sub") {item = "-"}
               if (item === "add") {item = "+"}
               return item
